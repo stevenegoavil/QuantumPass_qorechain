@@ -34,7 +34,7 @@ async function main() {
   console.log("Building EVM authorization window message...");
   const msg = openEvmWindowMsg({
     sender: account.address,
-    blocks: 720,
+    blocks: 2500,
     maxTxs: 20,
     maxValue: "100000000",
   });
