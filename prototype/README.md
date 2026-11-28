@@ -27,7 +27,7 @@ QoreChain's EVM lane accepts a transaction only from an account that has a regis
 | Feature | Used? | Where |
 | :--- | :--- | :--- |
 | ML-DSA-87 key registration | **Yes** | `prototype/register.js` |
-| EVM authorization window | TODO | |
+| EVM authorization window | **Yes** | `prototype/open.window.js` |
 | 0x0A02 key-status precompile | TODO | |
 | 0x0A01 ML-DSA-87 verify precompile | TODO | |
 
@@ -45,7 +45,7 @@ QoreChain's EVM lane accepts a transaction only from an account that has a regis
 | :--- | :--- |
 | Deployer / project account | `qor1d9pjfhw9tgwe9y7fn9qkz9gv55nqd33txpyg2s` |
 | Escrow contract | 0x... TODO |
-| Example hybrid-signed transaction | TODO (hash) |
+| Example hybrid-signed transaction | `40737AEF57B23D2C942EE94FF500C082F4AC12014B37BB3BCA34BAD65D461A6C` |
 
 ## Getting started
 
