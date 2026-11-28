@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@qorechain/evm": "^0.14.0",
+    "@qorechain/sdk": "^0.14.0"
+  }
+}
