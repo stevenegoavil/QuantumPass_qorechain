@@ -13,6 +13,7 @@ import {
   PRESETS,
   FALLBACK_BLOCK_SECONDS,
 } from '@/lib/window';
+import { connectQorex } from '@/lib/qorex';
 
 const DEFAULT_ADDRESS = import.meta.env.VITE_DEFAULT_ADDRESS || '';
 const REFRESH_MS = 5000;
@@ -63,7 +64,7 @@ function WindowCard({ w, blockSeconds }) {
             <Badge variant={label.variant}>{label.text}</Badge>
           </div>
           <CardDescription>
-            This account has no stored window. Open one to let it send EVM transactions.
+            This account has no stored window. Open one in QoreX to let it send EVM transactions.
           </CardDescription>
         </CardHeader>
       </Card>
@@ -131,27 +132,19 @@ function Presets({ blockSeconds }) {
       <CardHeader>
         <CardTitle>Presets</CardTitle>
         <CardDescription>
-          Block counts are computed from the measured block time. Opening a window needs a
-          wallet signature, which is the next step.
+          Open the window in QoreX (EVM access window) with these values. This page tracks it
+          live once it is open.
         </CardDescription>
       </CardHeader>
       <CardContent>
         {PRESETS.map((p) => {
           const blocks = blocksFor(p.seconds, blockSeconds);
           return (
-            <div
-              key={p.id}
-              className="flex items-center justify-between gap-4 py-2.5 border-b last:border-b-0"
-            >
-              <div>
-                <p className="text-sm font-medium">{p.label}</p>
-                <p className="text-xs text-muted-foreground font-mono">
-                  {blocks.toLocaleString()} blocks · {p.maxTxs} txs · {p.maxQor} QOR cap
-                </p>
-              </div>
-              <Button variant="outline" size="sm" disabled title="Wallet signing comes next">
-                Open
-              </Button>
+            <div key={p.id} className="py-2.5 border-b last:border-b-0">
+              <p className="text-sm font-medium">{p.label}</p>
+              <p className="text-xs text-muted-foreground font-mono">
+                {blocks.toLocaleString()} blocks · {p.maxTxs} txs · {p.maxQor} QOR cap
+              </p>
             </div>
           );
         })}
@@ -169,9 +162,10 @@ export default function WindowPage() {
   const [block, setBlock] = useState({ seconds: FALLBACK_BLOCK_SECONDS, measured: false });
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [wallet, setWallet] = useState(null);
 
   const load = useCallback(async () => {
-    if (!address) return;
+    if (!address || !address.startsWith('qor1')) return;
     try {
       setError(null);
       setWindowData(await getWindow(address));
@@ -202,6 +196,19 @@ export default function WindowPage() {
     setAddress(next);
   };
 
+  const connect = async () => {
+    try {
+      setError(null);
+      const a = await connectQorex();
+      setWallet(a);
+      setInput(a);
+      setAddress(a);
+      localStorage.setItem('qwindow.address', a);
+    } catch (e) {
+      setError(e.message || String(e));
+    }
+  };
+
   return (
     <div className="max-w-2xl mx-auto px-6 py-12">
       <header className="mb-6">
@@ -225,6 +232,9 @@ export default function WindowPage() {
         />
         <Button type="submit" variant="outline">
           Load
+        </Button>
+        <Button type="button" variant="outline" onClick={connect}>
+          {wallet ? 'Connected' : 'Connect QoreX'}
         </Button>
       </form>
 
