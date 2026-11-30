@@ -6,6 +6,7 @@ QoreChain's EVM lane only admits transactions from an account that has a registe
 
 Built for the QoreChain *Build Before Q-Day* Developer Fest, **Quantum Pass** category.
 
+Video: https://www.youtube.com/watch?v=HY8gDtjkiBk
 
 
 ## What it does
@@ -48,13 +49,13 @@ Not built: the Solidity escrow. It would hold funds and release only while the s
 
 | What | Value |
 |---|---|
-| Account used by the scripts | `qor1d9pjfhw9tgwe9y7fn9qkz9gv55nqd33txpyg2s` |  |
+| Account used by the scripts | `qor1d9pjfhw9tgwe9y7fn9qkz9gv55nqd33txpyg2s` |
 | QoreX account (coin 60) | `qor1pfmkua5hwy90sls47hrtkm0cn5v8p2jnt5qsvq` |
 | QoreX ML-DSA-87 key registration tx (`MsgRegisterPQCKeyV2`) | `DD9414F65888B6319AE981225A9FDB2D963602C0205EA41BDA21643E4114C8BA` |
 | QoreX window-open tx (`MsgOpenEVMWindow`, opened in the wallet) | `3109623EE66D01513299A58041B713CE302C01F2C663618FADF6280C118AE641` |
 | QoreX window | opened at height 10,937,786, expired at 10,938,408 (622 blocks, 5 txs, 10 QOR cap) |
 
-Both script transactions carry the hybrid secp256k1 + ML-DSA-87 signature layer and emitted `pqc_verify` / `pqc_hybrid_verify` events.
+The window-open transactions sent by the scripts from `qor1d9pjfhw9tgwe9y7fn9qkz9gv55nqd33txpyg2s` carry the hybrid secp256k1 + ML-DSA-87 signature layer and emitted `pqc_verify` / `pqc_hybrid_verify` events. They are listed in that account's transaction history on the explorer.
 
 ## Getting started
 
